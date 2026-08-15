@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedAgenda — Calendário de Revisões</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#101A2B">
+<script>
+/* Aplica o tema salvo ANTES da página pintar — sem isso, quem usa modo escuro veria um
+   flash branco a cada carregamento enquanto o app.js não roda. */
+(function () {
+  try {
+    var t = localStorage.getItem("medagenda_theme") || "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="auth-gate" class="auth-gate" style="display:none"></div>
+
+<div class="app" id="app-root" style="display:none">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark"><img src="icone.png" alt=""></span>
+      <div class="brand-text">
+        <strong>MedAgenda</strong>
+        <span class="brand-store-name"></span>
+        <span class="brand-ramos">Calendário de revisões</span>
+      </div>
+      <button id="btn-toggle-sidebar" class="collapse-toggle" title="Recolher menu">‹</button>
+      <button id="btn-mobile-nav-toggle" class="mobile-nav-toggle" title="Menu" aria-label="Abrir menu">☰</button>
+    </div>
+
+    <nav class="nav" id="nav"></nav>
+
+    <div class="sidebar-footer">
+      <p class="hint" id="current-user-hint"></p>
+      <button id="btn-theme-toggle" class="ghost-btn" title="Alternar tema"><span class="btn-icon">☾</span><span class="btn-label">Modo escuro</span></button>
+      <button id="btn-export" class="ghost-btn" title="Exportar backup"><span class="btn-icon">⭳</span><span class="btn-label">Exportar backup</span></button>
+      <button id="btn-logout" class="ghost-btn" title="Sair"><span class="btn-icon">⏻</span><span class="btn-label">Sair</span></button>
+      <p class="hint">Seus registros ficam salvos com segurança na sua conta.</p>
+    </div>
+  </aside>
+
+  <main class="content" id="content">
+    <div class="empty-state">Carregando dados…</div>
+  </main>
+
+</div>
+
+<script src="conta.js"></script>
+<script src="app.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>
